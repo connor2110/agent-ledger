@@ -1,0 +1,53 @@
+# agent-ledger configuration. Copy to ~/.agent-ledger/config.toml (or point
+# $AGENT_LEDGER_CONFIG / --config at it). Every key is optional.
+
+# Where record() and `agent-ledger record` append rows.
+ledger = "~/.agent-ledger/ledger.jsonl"
+
+[transcripts]
+enabled = true
+projects_dir = "~/.claude/projects"
+
+# Project folders are named after the working directory, e.g.
+# "C--Users-me-code-webapp" or "-home-me-code-webapp". Rules are tried in
+# order (glob on the folder name); unmatched folders get a name derived from
+# the folder with the home-directory prefix removed ("code-webapp").
+[[transcripts.map]]
+match = "*-reviews-*"
+agent = "reviewer"
+
+[[transcripts.map]]
+match = "*-nightly-*"
+agent = "nightly-report"
+repo = "reports"
+
+[[transcripts.map]]
+match = "*-scratch*"
+ignore = true
+
+# Results of `claude -p --output-format json`, saved by the agent that ran them.
+# One result per file, or a log with one result per line (a leading timestamp
+# on the line is used as the row's time).
+[[claude_p]]
+glob = "~/reviewer/runs/**/*.json"
+agent = "reviewer"
+
+[[claude_p]]
+glob = "~/nightly-report/logs/*.log"
+agent = "nightly-report"
+
+# Prices in USD per million tokens, matched by longest model-id prefix.
+# Override or add models here; missing fields are derived from input
+# (cache write 1.25x, cache read 0.1x).
+[prices.claude-opus-5-5]
+input = 4.0
+output = 20.0
+cache_write = 5.0
+cache_read = 0.20
+
+# Defaults for `agent-ledger check`.
+[budget]
+limit = "$40"        # or a token count such as "8M"
+window = "5h"
+warn_at = 0.8        # exit 1 at 80% of the budget, exit 2 at 100%
+metric = "uncached"  # for token budgets: all | uncached | output

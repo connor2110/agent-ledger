@@ -1,0 +1,33 @@
+{
+  "type": "result",
+  "subtype": "success",
+  "is_error": false,
+  "duration_ms": 61234,
+  "num_turns": 7,
+  "result": "(hand-made fixture: the model's answer, never read)",
+  "session_id": "r1",
+  "total_cost_usd": 0.5,
+  "timestamp": "2026-01-10T12:00:00Z",
+  "usage": {
+    "input_tokens": 30,
+    "output_tokens": 3000,
+    "cache_read_input_tokens": 50000,
+    "cache_creation_input_tokens": 10000
+  },
+  "modelUsage": {
+    "claude-opus-5-5": {
+      "inputTokens": 20,
+      "outputTokens": 2500,
+      "cacheReadInputTokens": 50000,
+      "cacheCreationInputTokens": 9000,
+      "costUSD": 0.45
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 10,
+      "outputTokens": 500,
+      "cacheReadInputTokens": 0,
+      "cacheCreationInputTokens": 1000,
+      "costUSD": 0.05
+    }
+  }
+}

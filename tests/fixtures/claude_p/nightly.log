@@ -1,0 +1,4 @@
+2026-01-10T23:45:00Z starting nightly report
+2026-01-11T00:15:00Z {"type":"result","subtype":"success","num_turns":3,"result":"(fixture)","session_id":"s2","total_cost_usd":0.07,"usage":{"input_tokens":300,"output_tokens":3000,"cache_read_input_tokens":0,"cache_creation_input_tokens":0}}
+2026-01-12T00:15:00Z {"type":"result","subtype":"success","num_turns":2,"result":"(fixture)","session_id":"s3","total_cost_usd":0.02,"usage":{"input_tokens":40,"output_tokens":400,"cache_read_input_tokens":100,"cache_creation_input_tokens":50}}
+2026-01-12T00:16:00Z done

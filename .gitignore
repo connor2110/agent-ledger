@@ -1,0 +1,18 @@
+# Local list of words that must never be published (see scripts/check_public.py)
+.private-words
+
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+.coverage
+
+# Reports and ledgers generated locally hold real usage data
+*.html
+!tests/fixtures/**/*.html
+ledger.jsonl
+*.lock
